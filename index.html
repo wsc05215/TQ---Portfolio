@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佳尝菜 · AI 智能膳食管家 — 产品作品集 | 谭琦</title>
+<style>
+  :root {
+    --primary: #F08B4F;
+    --primary-dark: #C96A2E;
+    --primary-light: #FEF2EB;
+    --bg: #FFFCFA;
+    --card: #FFFFFF;
+    --text: #333333;
+    --text-secondary: #666666;
+    --border: #F0E8E0;
+    --shadow: 0 2px 16px rgba(0,0,0,0.04);
+    --shadow-hover: 0 6px 24px rgba(0,0,0,0.08);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    background: linear-gradient(165deg, #FEF2EB 0%, #FDE4D2 35%, #FCD5B8 65%, #F08B4F 100%);
+    padding: 72px 24px 56px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.8);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 50px);
+    font-weight: 700;
+    color: #A04A20;
+    margin-bottom: 10px;
+  }
+  .hero .tagline {
+    font-size: 17px;
+    color: #C96A2E;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .hero .subtitle {
+    font-size: 14px;
+    color: #D08050;
+  }
+  .hero .author {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #A04A20;
+  }
+
+  .container { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+  .section { margin: 48px 0; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #A04A20;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    width: 3px;
+    height: 20px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .overview-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .overview-card .num { font-size: 26px; font-weight: 700; color: var(--primary-dark); }
+  .overview-card .label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .doc-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    position: relative;
+  }
+  .doc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: #FCD5B8;
+  }
+  .doc-card .doc-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .doc-card .doc-icon.mrd { background: #EEF2F8; }
+  .doc-card .doc-icon.brd { background: #FEF2EB; }
+  .doc-card .doc-icon.prd { background: #FEF7F0; }
+  .doc-card .doc-icon.proto { background: #F8F0F0; }
+  .doc-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .doc-card .doc-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .doc-card .doc-tag.mrd { background: #EEF2F8; color: #4A6FA5; }
+  .doc-card .doc-tag.brd { background: #FEF2EB; color: #C96A2E; }
+  .doc-card .doc-tag.prd { background: #FEF7F0; color: #C96A2E; }
+  .doc-card .doc-tag.proto { background: #F8F0F0; color: #A05050; }
+  .doc-card .doc-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .doc-card .doc-meta {
+    display: flex; gap: 14px; margin-top: 14px;
+    font-size: 11px; color: #999;
+  }
+  .doc-card .doc-arrow {
+    position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+    font-size: 16px; color: #CCC;
+    transition: all 0.2s ease;
+  }
+  .doc-card:hover .doc-arrow { color: var(--primary); transform: translateY(-50%) translateX(3px); }
+
+  .proto-notice {
+    background: #FEF2EB;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #A04A20;
+    line-height: 1.6;
+  }
+  .proto-notice code {
+    background: rgba(240,139,79,0.1);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+
+  .highlight-list { display: grid; gap: 12px; }
+  .highlight-item {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .highlight-item .hl-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .highlight-item .hl-icon.h1 { background: #FEF2EB; }
+  .highlight-item .hl-icon.h2 { background: #FEF7F0; }
+  .highlight-item .hl-icon.h3 { background: #FBEBE5; }
+  .highlight-item .hl-icon.h4 { background: #F8F0F0; }
+  .highlight-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .highlight-item p { font-size: 13px; color: var(--text-secondary); }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #AAA;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 56px;
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 16px 36px; }
+    .hero h1 { font-size: 28px; }
+    .doc-grid { grid-template-columns: 1fr; }
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">产品作品集</div>
+  <h1>佳尝菜</h1>
+  <p class="tagline">AI 智能膳食管家</p>
+  <p class="subtitle">菜品教学 + AI 食材管家 + 家庭饮食健康工具</p>
+  <p class="author">谭琦 · 2026 年 7 月</p>
+</header>
+
+<div class="container">
+
+  <div class="section" style="margin-top:-16px;">
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="num">1.9 亿</div>
+        <div class="label">目标市场（城镇自炊用户）</div>
+      </div>
+      <div class="overview-card">
+        <div class="num">3 大痛点</div>
+        <div class="label">三餐规划 · 食材浪费 · 科学配餐</div>
+      </div>
+      <div class="overview-card">
+        <div class="num">+4601 万</div>
+        <div class="label">第三年预测净利润</div>
+      </div>
+      <div class="overview-card">
+        <div class="num">5 模块</div>
+        <div class="label">首页 · 定制 · 发布 · 收藏 · 我的</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">产品文档</h2>
+    <div class="doc-grid">
+
+      <a href="01-MRD市场需求文档.docx" class="doc-card" target="_blank">
+        <div class="doc-icon mrd">MRD</div>
+        <span class="doc-tag mrd">市场需求文档</span>
+        <h3>市场分析</h3>
+        <p class="doc-desc">目标市场测算、用户画像与场景分析、竞品深度对比、差异化策略——回答"为什么做"和"为谁做"</p>
+        <div class="doc-meta">
+          <span>竞品对比 4 维度</span>
+          <span>用户画像 5 类</span>
+          <span>SWOT 分析</span>
+        </div>
+        <span class="doc-arrow">-></span>
+      </a>
+
+      <a href="02-BRD商业分析报告.docx" class="doc-card" target="_blank">
+        <div class="doc-icon brd">BRD</div>
+        <span class="doc-tag brd">商业需求文档</span>
+        <h3>商业分析</h3>
+        <p class="doc-desc">市场规模测算、商业模式设计、三年财务预测与风险评估——回答"值不值得做"</p>
+        <div class="doc-meta">
+          <span>三年财务模型</span>
+          <span>市场测算</span>
+          <span>风险预案 4 类</span>
+        </div>
+        <span class="doc-arrow">-></span>
+      </a>
+
+      <a href="03-PRD产品需求文档.docx" class="doc-card" target="_blank">
+        <div class="doc-icon prd">PRD</div>
+        <span class="doc-tag prd">产品需求文档</span>
+        <h3>产品设计</h3>
+        <p class="doc-desc">完整功能架构、页面交互说明、业务规则与后台管理——回答"做成什么样"和"怎么落地"</p>
+        <div class="doc-meta">
+          <span>功能模块 10+</span>
+          <span>交互流程</span>
+          <span>后台设计</span>
+        </div>
+        <span class="doc-arrow">-></span>
+      </a>
+
+      <div class="doc-card" style="cursor:default;">
+        <div class="doc-icon proto">UI</div>
+        <span class="doc-tag proto">高保真原型</span>
+        <h3>交互原型</h3>
+        <p class="doc-desc">Axure RP 高保真可交互原型，覆盖用户端五大模块及后台管理系统</p>
+        <div class="doc-meta">
+          <span>Axure RP</span>
+          <span>用户端 + 后台</span>
+          <span>76 MB</span>
+        </div>
+        <div class="proto-notice">
+          <strong>查看方式</strong><br>
+          1. 使用 Axure RP 打开源文件 <code>04-佳尝菜-高保真原型.rp</code><br>
+          2. 发布至 Axure Cloud 获取在线链接（推荐投递时附上）
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">项目亮点</h2>
+    <div class="highlight-list">
+
+      <div class="highlight-item">
+        <div class="hl-icon h1">01</div>
+        <div>
+          <h4>差异化定位</h4>
+          <p>切中"AI 食材管理"细分方向，区别于下厨房、香哈菜谱等纯菜谱工具，从冰箱到餐桌全链路闭环。竞品对比 7 个核心维度均形成差异化。</p>
+        </div>
+      </div>
+
+      <div class="highlight-item">
+        <div class="hl-icon h2">02</div>
+        <div>
+          <h4>完整的商业设计</h4>
+          <p>从市场测算（1.9 亿目标用户）到商业模式（会员+电商双引擎）到三年财务模型（第三年净利 4600 万），形成完整商业逻辑链。</p>
+        </div>
+      </div>
+
+      <div class="highlight-item">
+        <div class="hl-icon h3">03</div>
+        <div>
+          <h4>用户驱动功能设计</h4>
+          <p>5 类用户画像 + 5 个典型场景，用马斯洛层次和 KANO 模型确定功能优先级，每个功能都有明确的问题指向和用户价值。</p>
+        </div>
+      </div>
+
+      <div class="highlight-item">
+        <div class="hl-icon h4">04</div>
+        <div>
+          <h4>落地意识</h4>
+          <p>市场、技术、合规、资金 4 类风险均配有具体预案。产品路线图分 MVP、增长、规模化三阶段，每阶段明确交付内容和运营策略。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">能力体现</h2>
+    <table style="width:100%; border-collapse:collapse; background:white; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);">
+      <thead>
+        <tr style="background:#FEF2EB;">
+          <th style="padding:12px 18px; text-align:left; font-size:13px;">能力</th>
+          <th style="padding:12px 18px; text-align:left; font-size:13px;">在作品集中的体现</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #f5f5f5;">
+          <td style="padding:11px 18px; font-weight:600;">市场与竞品分析</td>
+          <td style="padding:11px 18px; color:#666;">市场生命周期判断、SWOT 分析、4 维度竞品深度对比</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f5f5f5;">
+          <td style="padding:11px 18px; font-weight:600;">用户研究</td>
+          <td style="padding:11px 18px; color:#666;">5 类用户画像、5 个典型场景、马斯洛 + KANO 双模型驱动功能优先级</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f5f5f5;">
+          <td style="padding:11px 18px; font-weight:600;">商业设计</td>
+          <td style="padding:11px 18px; color:#666;">市场测算、4 级会员定价、5 线收入结构、3 年财务模型</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f5f5f5;">
+          <td style="padding:11px 18px; font-weight:600;">需求文档撰写</td>
+          <td style="padding:11px 18px; color:#666;">10 大功能模块、后台管理 10 模块、完整交互流程与业务规则</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f5f5f5;">
+          <td style="padding:11px 18px; font-weight:600;">原型设计</td>
+          <td style="padding:11px 18px; color:#666;">Axure 高保真可交互原型，覆盖用户端 5 模块 + 后台管理 10 模块</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 18px; font-weight:600;">产品规划</td>
+          <td style="padding:11px 18px; color:#666;">3 阶段产品路线图（MVP - 增长 - 规模化），每阶段明确产品与运营策略</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <p style="margin-bottom:4px;"><strong>佳尝菜 · AI 智能膳食管家</strong> — 产品作品集</p>
+  <p>谭琦 · 2026 年 7 月</p>
+  <p style="margin-top:10px;">
+    <a href="01-MRD市场需求文档.docx">MRD</a> ·
+    <a href="02-BRD商业分析报告.docx">BRD</a> ·
+    <a href="03-PRD产品需求文档.docx">PRD</a> ·
+    高保真原型
+  </p>
+</footer>
+
+</body>
+</html>
